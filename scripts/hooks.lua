@@ -689,7 +689,7 @@ local function missionNextPhaseCreatedHook(prevMission, nextMission)
 			modApi.achievements:trigger("Wolf_HiveWar", "HW_TenPower")
 		end
 		for _, id in ipairs(extract_table(Board:GetPawns(TEAM_ENEMY))) do
-			if Board:GetPawn(id) and _G[Board:GetPawn(id):GetType()].Tier == TIER_BOSS then
+			if Board:GetPawn(id) and _G[Board:GetPawn(id):GetType()].Tier == TIER_BOSS and _G[Board:GetPawn(id):GetType()].DoNotReplace == nil then
 				local curr = Board:GetPawn(id):GetSpace()
 				Board:RemovePawn(Board:GetPawn(id))
 				Board:AddPawn("HiveWarriorFinal", curr)
