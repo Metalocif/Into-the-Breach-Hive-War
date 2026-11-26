@@ -37,3 +37,8 @@ modapiext.dialog:addRuledDialog("Wolf_HW_Breach", {
 	Odds = 50,
 	{ main = "Wolf_HW_Breach" }
 })
+-- Additions by Metalocif.
+modapiext.dialog:addRuledDialog("Wolf_HW_Final", {Odds = 100,{ main = "Wolf_HW_Final" }})
+modapiext.dialog:addRuledDialog("Wolf_HW_FinalQueen", {Odds = 100,{ main = "Wolf_HW_FinalQueen" }})
+modapiext.dialog:addRuledDialog("Wolf_HW_FinalRalph", {Odds = 100,{ main = "Wolf_HW_FinalRalph" }})
+modapiext.dialog:addRuledDialog("Wolf_HW_FinalRalphQueen", {Odds = 100,{ main = "Wolf_HW_FinalRalphQueen" }})

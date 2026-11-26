@@ -4,7 +4,7 @@ local originalScorePositioning = ScorePositioning
 function ScorePositioning(point, pawn)
     local pawnClass = _G[pawn:GetType()]
     if (pawnClass.ScorePositioning) then
-        return pawnClass:ScorePositioning(point, pawn)
+        return pawnClass.ScorePositioning(point, pawn)
     end
     return originalScorePositioning(point, pawn)
 end

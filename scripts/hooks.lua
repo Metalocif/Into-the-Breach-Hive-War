@@ -245,8 +245,11 @@ function Wolf_OnTimeBreachWarningDone()
 	
 	TrackMines()
 	SmiteMines()
-	
-	HW_Intimidate("Wolf_HW_Spawn", false, 0)
+	local suffix = ""
+	for i = 0, 2 do
+		if Board:GetPawn(i) and Board:GetPawn(i):GetClass() == "TechnoVek" and string.sub(Board:GetPawn(i):GetType(), 1, 5) ~= "Poke_" then suffix = "Cyborgs" end
+	end
+	HW_Intimidate("Wolf_HW_Spawn"..suffix, false, 0)
 end
 
 local function Wolf_OnTimeBreachWarningStart()
@@ -356,7 +359,26 @@ local function newTurnHook(mission)
         if turn == GAME.HW_PodTimer and not GAME.HW_DeadWarrior and GAME.HW_TimePodExists then
 			Wolf_OnTimeBreachWarningStart()
         end
+		--Additional dialog by Metalocif.
+		
+		
     end
+	if mission.Environment == "Env_Final" and Game:GetTeamTurn() == TEAM_ENEMY and Game:GetTurnCount() == 0 and
+	GAME.HW_WarriorOnBoard and not GAME.HW_DeadWarrior and GAME.HW_WarriorLoc and Board:IsPawnSpace(GAME.HW_WarriorLoc) then
+		if mission.HiveQueen and Board:IsPawnAlive(mission.HiveQueen) then
+			if Board:GetPawn(0):GetAbility() == "Extra_XP" or Board:GetPawn(1):GetAbility() == "Extra_XP" or Board:GetPawn(2):GetAbility() == "Extra_XP" then
+				modapiext.dialog:triggerRuledDialog("Wolf_HW_FinalRalphQueen", {main = Board:GetPawn(GAME.HW_WarriorLoc):GetId()})
+			else
+				modapiext.dialog:triggerRuledDialog("Wolf_HW_FinalQueen", {main = Board:GetPawn(GAME.HW_WarriorLoc):GetId()})
+			end
+		else
+			if Board:GetPawn(0):GetAbility() == "Extra_XP" or Board:GetPawn(1):GetAbility() == "Extra_XP" or Board:GetPawn(2):GetAbility() == "Extra_XP" then
+				modapiext.dialog:triggerRuledDialog("Wolf_HW_FinalRalph", {main = Board:GetPawn(GAME.HW_WarriorLoc):GetId()})
+			else
+				modapiext.dialog:triggerRuledDialog("Wolf_HW_Final", {main = Board:GetPawn(GAME.HW_WarriorLoc):GetId()})
+			end
+		end
+	end
 	if Game:GetTeamTurn() == TEAM_PLAYER then
 		-- Increase the mission timer by 1
 		if GAME.HW_TimePodExists and turn == 1 then
@@ -589,6 +611,7 @@ end
 
 local function HWVelocityDodge(skillEffect)
 	--Metalocif's addition. A lot of this is adapted from Lemon's old Leaper Boss.
+	if (not GAME) or (not Board) then return end
 	GAME.HW_LastVelocityTurn = GAME.HW_LastVelocityTurn or -1
 	for _, fx in ipairs(extract_table(skillEffect.effect)) do
 		local target = Board:GetPawn(fx.loc)
@@ -693,6 +716,9 @@ local function missionNextPhaseCreatedHook(prevMission, nextMission)
 				local curr = Board:GetPawn(id):GetSpace()
 				Board:RemovePawn(Board:GetPawn(id))
 				Board:AddPawn("HiveWarriorFinal", curr)
+				GAME.HW_WarriorOnBoard = true
+				GAME.HW_DeadWarrior = false
+				GAME.HW_WarriorLoc = curr
 				return
 			end
 		end

@@ -35,6 +35,13 @@ Personality.Pinnacle.Wolf_HW_Breach = {
 	"[ Att: Commander. Reporting unauthorized quantum collapse ]"
 }
 
+if Personality.Nautilus_pilot_id ~= nil then Personality.Nautilus_pilot_id.Wolf_HW_Breach = Personality.Archive.Wolf_HW_Breach end
+if Personality.Pilot_Meridia ~= nil then Personality.Pilot_Meridia.Wolf_HW_Breach = Personality.Archive.Wolf_HW_Breach end
+if Personality.Pilot_Watchtower ~= nil then Personality.Pilot_Watchtower.Wolf_HW_Breach = Personality.Archive.Wolf_HW_Breach end
+if Personality.Pilot_FarLine ~= nil then Personality.Pilot_FarLine.Wolf_HW_Breach = Personality.Archive.Wolf_HW_Breach end
+if Personality.Pilot_Vertex ~= nil then Personality.Pilot_Vertex.Wolf_HW_Breach = Personality.Archive.Wolf_HW_Breach end
+if Personality.tatu_candy_pilot ~= nil then Personality.tatu_candy_pilot.Wolf_HW_Breach = {"/ ( ºO° ) /", "/ ( ºO° ) /", "/ ( ºO° )", "/ ( ºO° )"} end
+
 Personality.Original.Wolf_HW_Breach = {
 	"#squad, hold position and prepare for contact!"
 }
@@ -49,13 +56,47 @@ Personality.Artificial.Wolf_HW_Spawn = {
 	"#corp will be cast into the cleansing fire."
 }
 
+Personality.Artificial.Wolf_HW_SpawnCyborgs = {
+	"Desecrated and encased in iron... I will free you, my brethren.",
+	"The humans turned you into a mockery of our kind.",
+	"I shall grant you a warrior's death.",
+	"Humanity deserves extinction for what they have done to you.",
+}
+
 Personality.Archive.Wolf_HW_Spawn = {
 	"What the hell is that thing?!",
 	"It's going for the pod!"
 }
 
+Personality.Artificial.Wolf_HW_Final = {
+	"The Hive will stand forever.",
+	"You have come far, #squad. But this is your last battle."
+}
+Personality.Artificial.Wolf_HW_FinalQueen = {
+	"The Hive Queen is eternal.",
+	"You will never kill my Queen."
+}
+Personality.Artificial.Wolf_HW_FinalRalph = {
+	"Karlsson. I knew you would come.",
+	"A final duel, Karlsson.",
+}
+Personality.Artificial.Wolf_HW_FinalRalphQueen = {
+	"Stand back, Karlsson. I will not let you harm her.",
+	"You shall not touch my liege, Karlsson.",
+	"To the death, Karlsson. That she may feast upon your corpse.",
+	"If you so much as scratch her tentacle, I shall tear you from your cockpit and devour you.",
+}
+
+
 Personality.Rust.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn
 Personality.Detritus.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn
+
+if Personality.Nautilus_pilot_id ~= nil then Personality.Nautilus_pilot_id.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn end
+if Personality.Pilot_Meridia ~= nil then Personality.Pilot_Meridia.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn end
+if Personality.Pilot_Watchtower ~= nil then Personality.Pilot_Watchtower.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn end
+if Personality.Pilot_FarLine ~= nil then Personality.Pilot_FarLine.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn end
+if Personality.Pilot_Vertex ~= nil then Personality.Pilot_Vertex.Wolf_HW_Spawn = Personality.Archive.Wolf_HW_Spawn end
+if Personality.tatu_candy_pilot ~= nil then Personality.tatu_candy_pilot.Wolf_HW_Spawn = {"/ ( ºO° ) /", "/ ( ºO° ) /", "/ ( ºO° )", "/ ( ºO° )"} end
 
 Personality.Pinnacle.Wolf_HW_Spawn = {
 	"[ Att: Commander. New contact. Threat category: Omega ]"
@@ -92,6 +133,13 @@ Personality.Archive.Wolf_HW_Evade = {
 
 Personality.Rust.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade
 Personality.Detritus.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade
+
+if Personality.Nautilus_pilot_id ~= nil then Personality.Nautilus_pilot_id.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade end
+if Personality.Pilot_Meridia ~= nil then Personality.Pilot_Meridia.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade end
+if Personality.Pilot_Watchtower ~= nil then Personality.Pilot_Watchtower.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade end
+if Personality.Pilot_FarLine ~= nil then Personality.Pilot_FarLine.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade end
+if Personality.Pilot_Vertex ~= nil then Personality.Pilot_Vertex.Wolf_HW_Evade = Personality.Archive.Wolf_HW_Evade end
+if Personality.tatu_candy_pilot ~= nil then Personality.tatu_candy_pilot.Wolf_HW_Evade = {"/ ( ºO° ) /", "/ ( ºO° ) /", "/ ( ºO° )", "/ ( ºO° )"} end
 
 Personality.Pinnacle.Wolf_HW_Evade = {
 	"[ Squadmate: R. KARLSSON has evaded enemy fire ]"
