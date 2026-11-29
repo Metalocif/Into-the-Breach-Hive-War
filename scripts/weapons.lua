@@ -759,6 +759,7 @@ function Any_GridOverload:GetSkillEffect(p1, p2)
 					end
 				else
 					local direction = GetDirection(current - origin[hash(current)])
+					local damage = SpaceDamage(tile, self.GetDamage())
 					damage.sAnimation = "Lightning_Attack_"..direction
 					damage.loc = current
 					damage.iDamage = self.GetDamage()
